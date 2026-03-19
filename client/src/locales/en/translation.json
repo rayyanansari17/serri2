@@ -446,6 +446,8 @@
   "com_nav_clear_conversation": "Clear conversations",
   "com_nav_clear_conversation_confirm_message": "Are you sure you want to clear all conversations? This is irreversible.",
   "com_nav_close_sidebar": "Close sidebar",
+  "com_nav_contacts": "Contacts",
+
   "com_nav_commands": "Commands",
   "com_nav_confirm_clear": "Confirm Clear",
   "com_nav_control_panel": "Control Panel",
@@ -1331,6 +1333,8 @@
   "com_ui_role_select": "Role",
   "com_ui_role_viewer": "Viewer",
   "com_ui_role_viewer_desc": "Can view and use the agent but cannot modify it",
+  "com_ui_contacts": "Contacts",
+  "com_ui_directory": "Directory",
   "com_ui_roleplay": "Roleplay",
   "com_ui_rotate": "Rotate",
   "com_ui_rotate_90": "Rotate 90 degrees",

@@ -438,3 +438,10 @@ export const getAllEffectivePermissions = (resourceType: ResourceType) =>
 // SharePoint Graph API Token
 export const graphToken = (scopes: string) =>
   `${BASE_URL}/api/auth/graph-token?scopes=${encodeURIComponent(scopes)}`;
+
+/* Contacts */
+export const contacts = () => `${BASE_URL}/api/contacts`;
+export const contact = (id: string) => `${BASE_URL}/api/contacts/${id}`;
+export const importContacts = () => `${BASE_URL}/api/contacts/import`;
+export const searchContacts = (q: string) => `${BASE_URL}/api/contacts/search?q=${encodeURIComponent(q)}`;
+

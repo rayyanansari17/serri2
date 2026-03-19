@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Blocks, MCPIcon, AttachmentIcon } from '@librechat/client';
-import { Database, Bookmark, Settings2, ArrowRightToLine, MessageSquareQuote } from 'lucide-react';
+import { Database, Bookmark, Settings2, ArrowRightToLine, MessageSquareQuote, Users } from 'lucide-react';
+
 import {
   Permissions,
   EModelEndpoint,
@@ -19,7 +20,9 @@ import PromptsAccordion from '~/components/Prompts/PromptsAccordion';
 import Parameters from '~/components/SidePanel/Parameters/Panel';
 import { MemoryPanel } from '~/components/SidePanel/Memories';
 import FilesPanel from '~/components/SidePanel/Files/Panel';
+import ContactsPanel from '~/components/SidePanel/Contacts/ContactsPanel';
 import { useHasAccess, useMCPServerManager } from '~/hooks';
+
 
 export default function useSideNavLinks({
   hidePanel,
@@ -158,6 +161,15 @@ export default function useSideNavLinks({
         Component: BookmarkPanel,
       });
     }
+
+    links.push({
+      title: 'com_ui_contacts',
+      label: '',
+      icon: Users,
+      id: 'contacts',
+      Component: ContactsPanel,
+    });
+
 
     if (
       (hasAccessToUseMCPSettings && availableMCPServers && availableMCPServers.length > 0) ||

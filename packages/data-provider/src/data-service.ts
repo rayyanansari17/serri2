@@ -992,6 +992,27 @@ export function regenerateBackupCodes(
   return request.post(endpoints.regenerateBackupCodes(), payload);
 }
 
+/* Contacts */
+export const getContacts = (page = 1, limit = 50): Promise<q.TContactsListResponse> => {
+  return request.get(`${endpoints.contacts()}?page=${page}&limit=${limit}`);
+};
+
+export const getContact = (id: string): Promise<q.TContact> => {
+  return request.get(endpoints.contact(id));
+};
+
+export const createContact = (data: Partial<q.TContact>): Promise<q.TContact> => {
+  return request.post(endpoints.contacts(), data);
+};
+
+export const importContactsCSV = (data: FormData): Promise<q.TContactsImportResponse> => {
+  return request.postMultiPart(endpoints.importContacts(), data);
+};
+
+export const searchContacts = (query: string): Promise<q.TContact[]> => {
+  return request.get(endpoints.searchContacts(query));
+};
+
 export function verifyTwoFactorTemp(
   payload: t.TVerify2FATempRequest,
 ): Promise<t.TVerify2FATempResponse> {

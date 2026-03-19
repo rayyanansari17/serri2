@@ -100,6 +100,46 @@ async function buildEndpointOption(req, res, next) {
     req.body = req.body || {}; // Express 5: ensure req.body exists
     req.body.endpointOption = await builder(endpoint, parsedBody, endpointType);
 
+    // --- CONTACT RETRIEVAL INJECTION ---
+    const userText = req.body.text || '';
+    const contactKeywords = ['contact', 'who ', 'cto', 'email', 'work at', 'works at', 'know about'];
+    const lowerText = userText.toLowerCase();
+    const isContactQuery = contactKeywords.some(keyword => lowerText.includes(keyword));
+
+    if (isContactQuery && req.user && req.user.id) {
+      try {
+        const { Contact } = require('~/models');
+        const { ContactService } = require('@librechat/api');
+        const contactService = new ContactService(Contact);
+
+        const matches = await contactService.searchContacts(req.user.id, userText, 5);
+
+        if (matches && matches.length > 0) {
+          let context = `\n\n[System Notice: The user has integrated a Contact Workspace. Here are the relevant contacts from their database that matched their query:\n`;
+          matches.forEach((c, idx) => {
+            const name = c.name || 'Unknown';
+            const role = c.role || 'No role';
+            const company = c.company || 'Unknown';
+            const email = c.email || 'No email';
+            context += `${idx + 1}. ${name} — ${role} at ${company} — ${email}\n`;
+            if (c.notes) context += `   Notes: ${c.notes}\n`;
+            if (c.attributes && Object.keys(c.attributes).length > 0) {
+              const attrs = Object.entries(c.attributes).map(([k, v]) => `${k}=${v}`).join(', ');
+              context += `   Attributes: ${attrs}\n`;
+            }
+            context += '\n';
+          });
+          context += `Instruction: Use ONLY this retrieved contact data when answering questions about contacts. Reference them naturally context-wise. If the information isn't in these contacts, say so.]`;
+
+          req.body.endpointOption.systemMessage = 
+            (req.body.endpointOption.systemMessage || '') + context;
+        }
+      } catch (err) {
+        logger.error('Error in Contact Retrieval Injection:', err);
+      }
+    }
+    // --- END CONTACT RETRIEVAL INJECTION ---
+
     if (req.body.files && !isAgents) {
       req.body.endpointOption.attachments = updateFilesUsage(req.body.files);
     }

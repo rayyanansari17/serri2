@@ -23,5 +23,6 @@ export { default as tokenSchema } from './token';
 export { default as toolCallSchema } from './toolCall';
 export { default as transactionSchema } from './transaction';
 export { default as userSchema } from './user';
+export { default as contactSchema } from './contact';
 export { default as memorySchema } from './memory';
 export { default as groupSchema } from './group';

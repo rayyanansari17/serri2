@@ -64,6 +64,9 @@ export enum QueryKeys {
   activeJobs = 'activeJobs',
   /* Agent API Keys */
   agentApiKeys = 'agentApiKeys',
+  /* Contacts */
+  contacts = 'contacts',
+  contact = 'contact',
 }
 
 // Dynamic query keys that require parameters
@@ -96,4 +99,6 @@ export enum MutationKeys {
   enableTwoFactor = 'enableTwoFactor',
   verifyTwoFactor = 'verifyTwoFactor',
   updateMemoryPreferences = 'updateMemoryPreferences',
+  createContact = 'createContact',
+  importContacts = 'importContacts',
 }

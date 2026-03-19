@@ -206,3 +206,30 @@ export type GraphTokenResponse = {
   expires_in: number;
   scope: string;
 };
+
+/* Contacts */
+export type TContact = {
+  _id: string;
+  userId: string;
+  name?: string;
+  company?: string;
+  role?: string;
+  email?: string;
+  notes?: string;
+  attributes?: Record<string, unknown>;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type TContactsImportResponse = {
+  insertedCount: number;
+  failedCount: number;
+  errors: string[];
+};
+
+export type TContactsListResponse = {
+  contacts: TContact[];
+  total: number;
+  page: number;
+  limit: number;
+};
